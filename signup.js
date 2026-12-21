@@ -87,6 +87,8 @@
           method: 'POST',
           mode: 'cors',
           credentials: 'omit',
+          // Match the original demo regardless of the embedding page's policy.
+          referrerPolicy: 'no-referrer',
           redirect: 'error',
           body: new URLSearchParams({
             email,
