@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Substack Signup Kit — Native domain test</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 SFMono-Regular,Menlo,monospace;background:#141416;color:#eee}*{box-sizing:border-box}main{max-width:720px;margin:auto;padding:36px 20px}section{border:1px solid #444;border-radius:10px;padding:20px;margin:20px 0}h1{line-height:1.15}h2{font-size:19px}input,button{font:inherit;padding:10px;border:1px solid #777;border-radius:5px}input{width:100%;margin:0 0 10px}button{background:#eee;color:#111;cursor:pointer}a{color:#c9b8ff}iframe.official{display:block;width:100%;max-width:480px;height:320px;border:1px solid #eee;background:#fff}small,p{color:#bbb}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Native domain signup test</h1>
+<p>Testing oakstudios.substack.com. Use a different fresh email address for each method and verify delivery in your inbox. A submitted request is not proof of signup.</p>
+<section>
+<h2>Official embed</h2>
+<iframe class="official" src="https://oakstudios.substack.com/embed" title="Official oak newsletter signup"></iframe>
+</section>
+<section>
+<h2>Custom signup — current API request</h2>
+<form data-substack-signup action="https://oakstudios.substack.com/welcome" method="get">
+<label>Email address<input name="email" type="email" required autocomplete="email"></label>
+<button type="submit">Subscribe</button>
+<p data-signup-status role="status" aria-live="polite"></p>
+<a data-signup-fallback href="https://oakstudios.substack.com/welcome" hidden>Didn’t receive it?</a>
+</form>
+</section>
+<section>
+<h2>Custom signup — plain HTML POST</h2>
+<p>Uses the form endpoint reported for Substack’s native embed. The response stays in a hidden sandboxed frame.</p>
+<form id="native" action="https://oakstudios.substack.com/api/v1/free?nojs=true" method="post" target="native-response">
+<label>Email address<input name="email" type="email" required autocomplete="email"></label>
+<button type="submit">Subscribe</button>
+<p id="native-status" role="status" aria-live="polite"></p>
+<a id="native-fallback" href="https://oakstudios.substack.com/welcome" hidden>Didn’t receive it?</a>
+</form>
+<iframe name="native-response" title="Signup response" sandbox="" hidden></iframe>
+</section>
+<p><small>By subscribing, you agree to Substack’s <a href="https://substack.com/tos">Terms</a> and <a href="https://substack.com/privacy">Privacy Policy</a>.</small></p>
+<a href="./">Back to Substack Signup Kit</a>
+</main>
+<script src="signup.js?v=a33be01" defer></script>
+<script>
+document.querySelector('#native').addEventListener('submit', event => {
+  const form = event.currentTarget;
+  const email = form.elements.email.value.trim();
+  const fallback = new URL('https://oakstudios.substack.com/welcome');
+  fallback.searchParams.set('email', email);
+  const link = document.querySelector('#native-fallback');
+  link.href = fallback.href;
+  link.hidden = false;
+  document.querySelector('#native-status').textContent = 'Request submitted. Check your inbox.';
+});
+</script>
+</body>
+</html>
