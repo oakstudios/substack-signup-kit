@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  const CDN = 'https://cdn.jsdelivr.net/gh/oakstudios/substack-signup-kit@8b0d0c90972afa83b2f10dc8396002022acb92c1/signup.js';
+  const CDN = 'https://cdn.jsdelivr.net/gh/oakstudios/substack-signup-kit@4e90b4bcccf00a8682a82c227648872992b9df1b/signup.js';
 
   const themes = [
     {
