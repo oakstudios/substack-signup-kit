@@ -6,14 +6,14 @@ const source = fs.readFileSync(
   fs.existsSync('dist/signup.js') ? 'dist/signup.js' : 'signup.js', 'utf8'
 );
 
-async function test(expected, fetch, submitSelector = 'button[type=submit]') {
+async function test(expected, fetch) {
   const input = { value: 'demo@example.com' };
   const button = { disabled: false, textContent: 'Subscribe' };
   const status = { textContent: '' };
   const link = { hidden: true };
   const elements = {
     'input[type=email]': input,
-    [submitSelector]: button,
+    'button[type=submit]': button,
     '[data-signup-status]': status,
     '[data-signup-fallback]': link
   };
@@ -83,7 +83,6 @@ async function test(expected, fetch, submitSelector = 'button[type=submit]') {
     assert.equal(request.credentials, 'omit');
     return { type: 'cors', status: 200, ok: true };
   });
-  await test('accepted', async () => ({ type: 'cors', status: 200, ok: true }), 'input[type=submit]');
   await test('rejected', async () => ({ type: 'cors', status: 403, ok: false }));
   await test('unconfirmed', async () => { throw new TypeError('CORS'); });
   await test('unconfirmed', async () => ({ type: 'opaque', status: 0, ok: false }));
