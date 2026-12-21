@@ -19,13 +19,12 @@
     }
 
     const input = form.querySelector('input[type=email]');
-    const button = form.querySelector('button[type=submit]') ||
-      form.querySelector('input[type=submit]');
+    const button = form.querySelector('button[type=submit]');
     const status = form.querySelector('[data-signup-status]');
     const link = form.querySelector('[data-signup-fallback]');
 
     if (!input || !button) {
-      throw new Error('Signup form requires an email input and submit control.');
+      throw new Error('Signup form requires an email input and submit button.');
     }
 
     const config = {
