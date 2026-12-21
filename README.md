@@ -2,7 +2,7 @@
 
 A lightweight, drop in signup form for your Substack publication. Fully customizable with HTML/CSS. No backend required.
 
-[Open the generator](https://oakstudios.github.io/substack-signup-kit/) (once GitHub Pages is enabled).
+[Open the generator](https://oakstudios.github.io/substack-signup-kit/).
 
 ## Usage
 
