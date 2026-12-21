@@ -78,6 +78,9 @@ async function test(expected, fetch) {
   await test('accepted', async (url, request) => {
     assert.equal(url.href, 'https://example.substack.com/api/v1/free');
     assert.equal(request.body.get('email'), 'demo@example.com');
+    assert.equal(request.referrerPolicy, 'no-referrer');
+    assert.equal(request.redirect, 'error');
+    assert.equal(request.credentials, 'omit');
     return { type: 'cors', status: 200, ok: true };
   });
   await test('rejected', async () => ({ type: 'cors', status: 403, ok: false }));
