@@ -1,93 +1,145 @@
-/*! Substack Signup Kit | oakstudios */
+/*! Substack Signup Kit | oakstudios | MIT */
 (function () {
   'use strict';
-  // Standalone function: the generator can embed this exact source inline.
+
+  const forms = new WeakMap();
+
+  /**
+   * Attach signup handling to a form or CSS selector.
+   * Calling mount again updates its options without adding another listener.
+   */
   function mount(form, options = {}) {
     if (typeof form === 'string') form = document.querySelector(form);
     if (!form) throw new Error('Signup form not found.');
-    if (form.__substackSignup) {
-      Object.assign(form.__substackSignup.options, options);
-      return form.__substackSignup;
+
+    const existing = forms.get(form);
+    if (existing) {
+      Object.assign(existing.options, options);
+      return existing;
     }
+
     const input = form.querySelector('input[type=email]');
     const button = form.querySelector('button[type=submit]');
     const status = form.querySelector('[data-signup-status]');
     const link = form.querySelector('[data-signup-fallback]');
-    if (!input || !button) throw new Error('Signup form needs an email input and submit button.');
-    const config = Object.assign({
+
+    if (!input || !button) {
+      throw new Error('Signup form requires an email input and submit button.');
+    }
+
+    const config = {
       loadingText: 'Subscribing…',
       successText: 'Check your inbox to confirm your subscription.',
       errorText: 'We couldn’t complete the request. Use the link below to finish signing up.',
-      timeout: 5000
-    }, options);
-    const instance = {form, input, button, status, link, options: config};
-    form.__substackSignup = instance;
-    const notify = (name, detail) => {
+      timeout: 5000,
+      ...options
+    };
+
+    const ui = { form, input, button, status, link, options: config };
+    forms.set(form, ui);
+
+    // Callbacks and DOM events let the host page customize the UI.
+    function notify(name, result) {
       try {
-        if (typeof config[name] === 'function') config[name](detail, instance);
+        config[name]?.(result, ui);
       } catch (error) {
         console.error('Substack Signup Kit callback:', name, error);
       }
-      form.dispatchEvent(new CustomEvent('substack:' + name.slice(2).toLowerCase(), {detail}));
-    };
-    form.addEventListener('submit', async function (event) {
+
+      form.dispatchEvent(new CustomEvent(
+        'substack:' + name.slice(2).toLowerCase(),
+        { detail: result }
+      ));
+    }
+
+    async function submit(event) {
       event.preventDefault();
       if (!form.reportValidity() || button.disabled) return;
+
       const email = input.value.trim();
-      const fallback = new URL(form.action);
-      fallback.searchParams.set('email', email);
+      const welcome = new URL(form.action);
+      welcome.searchParams.set('email', email);
+
       if (link) {
-        link.href = config.demo ? '#' : fallback.href;
+        link.href = welcome.href;
         link.hidden = true;
       }
+
       button.disabled = true;
-      form.setAttribute('aria-busy','true');
+      form.setAttribute('aria-busy', 'true');
       if (status) status.textContent = config.loadingText;
-      notify('onStart', {state:'submitting', email, simulated: !!config.demo});
-      let result = {state:'unconfirmed', email, fallbackUrl:fallback.href, httpStatus:null, simulated:!!config.demo};
+
+      const result = {
+        state: 'unconfirmed',
+        email,
+        fallbackUrl: welcome.href,
+        httpStatus: null
+      };
+
+      notify('onStart', { ...result, state: 'submitting' });
+
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), config.timeout);
+
       try {
-        if (config.demo) {
-          await new Promise(resolve => setTimeout(resolve, 450));
-        } else {
-          const response = await fetch(new URL('/api/v1/free', fallback.origin), {
-            method:'POST', mode:'cors', credentials:'omit', redirect:'error',
-            body:new URLSearchParams({
-              email, source:'subscribe_page', first_url: location.href, current_url: location.href
-            }), signal:controller.signal
-          });
-          if (response.type !== 'opaque' && response.type !== 'opaqueredirect') {
-            result.httpStatus = response.status;
-            result.state = response.ok ? 'accepted' : 'rejected';
-          }
+        // Substack's undocumented free signup endpoint.
+        const response = await fetch(new URL('/api/v1/free', welcome.origin), {
+          method: 'POST',
+          mode: 'cors',
+          credentials: 'omit',
+          redirect: 'error',
+          body: new URLSearchParams({
+            email,
+            source: 'subscribe_page',
+            first_url: location.href,
+            current_url: location.href
+          }),
+          signal: controller.signal
+        });
+
+        if (response.type !== 'opaque' && response.type !== 'opaqueredirect') {
+          result.httpStatus = response.status;
+          result.state = response.ok ? 'accepted' : 'rejected';
         }
       } catch {
-        // A blocked or interrupted response does not tell us whether the email was sent.
+        // CORS and network failures do not prove the signup failed.
+        // Leave the result unconfirmed and offer the normal signup link.
       } finally {
         clearTimeout(timer);
         button.disabled = false;
         form.removeAttribute('aria-busy');
       }
-      if (status) status.textContent = result.state === 'rejected' ? config.errorText : config.successText;
-      if (link) link.hidden = false;
-      if (result.state === 'rejected') notify('onError', result);
-      else if (result.state === 'accepted') notify('onAccepted', result);
-      else notify('onUnconfirmed', result);
-      notify('onComplete', result);
-    });
-    if (link) link.addEventListener('click', event => {
-      if (config.demo) {
-        event.preventDefault();
-        if (status) status.textContent = 'This is a demo. Generate your own form to send a real signup.';
+
+      if (status) {
+        status.textContent = result.state === 'rejected'
+          ? config.errorText
+          : config.successText;
       }
-    });
-    return instance;
+      if (link) link.hidden = false;
+
+      const callback = {
+        accepted: 'onAccepted',
+        rejected: 'onError',
+        unconfirmed: 'onUnconfirmed'
+      }[result.state];
+
+      notify(callback, result);
+      notify('onComplete', result);
+    }
+
+    form.addEventListener('submit', submit);
+    return ui;
   }
+
   function init(root = document) {
     root.querySelectorAll('form[data-substack-signup]').forEach(form => mount(form));
   }
-  window.SubstackSignup = {mount, init};
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init());
-  else init();
+
+  window.SubstackSignup = { mount, init };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => init());
+  } else {
+    init();
+  }
 })();

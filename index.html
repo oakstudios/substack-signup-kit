@@ -6,15 +6,36 @@
 <title>Substack Signup Kit — oakstudios</title>
 <meta name="description" content="Create a custom Substack newsletter signup form for your website.">
 <style>
-*{box-sizing:border-box}body{margin:0;font:16px/1.6 "SF Mono",SFMono-Regular,ui-monospace,Menlo,Monaco,Consolas,monospace;background:#141416;color:#f3f3f4}main{max-width:780px;margin:auto;padding:56px 24px 64px}h1{font-size:clamp(32px,5.6vw,48px);letter-spacing:0;line-height:1.15;margin:0 0 16px}h2{font-size:20px;margin:0 0 12px}p{color:#bdbdc2;margin:0 0 20px}.control-label{display:block;font-weight:650;margin:12px 0 5px}.control-input,textarea,select{font:inherit;background:#222226;color:#f3f3f4;border:1px solid #48484d;border-radius:7px;padding:12px;width:100%;min-width:0}.control-button{font:inherit;font-weight:650;padding:12px 20px;background:#f1f1f2;color:#18181a;border:0;border-radius:7px;cursor:pointer}.control-button.secondary{color:#f3f3f4;background:#343438}.control-button:disabled{opacity:.6}button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #8066f1;outline-offset:3px}.row{display:flex;gap:8px;align-items:end}.row input{flex:1}.panel{background:#1e1e21;border:1px solid #38383d;border-radius:12px;padding:24px;margin-top:24px}.demo{margin-top:28px}.demo-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}.demo-meta h2{margin:0}.theme-controls{display:flex;align-items:center;gap:7px;white-space:nowrap}.theme-controls button{padding:7px 12px}.theme-name{font-size:14px;min-width:78px;text-align:center;color:#c2c2c7}.destination{font-size:14px;margin:12px 0 0;color:#b9b9be;overflow-wrap:anywhere}textarea{height:240px;font:12px/1.5 "SF Mono",SFMono-Regular,ui-monospace,Menlo,Monaco,Consolas,monospace;resize:vertical}.labelrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.labelrow h2{margin:0}.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:23px}footer{border-top:1px solid #38383d;margin-top:42px;padding-top:20px;color:#a7a7ad;font-size:14px}.hint{display:block;margin:10px 0;color:#b9b9be;font-size:14px}details{margin-top:22px}summary{cursor:pointer;font-weight:650}pre{overflow:auto;font:13px/1.6 "SF Mono",SFMono-Regular,ui-monospace,Menlo,Monaco,Consolas,monospace;background:#151517;color:#e5e5e8;padding:12px;border-radius:6px}.control-input::placeholder,textarea::placeholder{color:#95959e}main a.hint{color:#c3b4ff} [hidden]{display:none!important}@media(max-width:480px){main{padding-top:25px}.row{flex-direction:column;align-items:stretch}.row button{width:100%}.panel{padding:16px}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 "SF Mono",SFMono-Regular,ui-monospace,Menlo,Monaco,Consolas,monospace;background:#141416;color:#f3f3f4}main{max-width:780px;margin:auto;padding:56px 24px 64px}h1{font-size:clamp(32px,5.6vw,48px);letter-spacing:0;line-height:1.15;margin:0 0 16px}h2{font-size:20px;margin:0 0 12px}p{color:#bdbdc2;margin:0 0 20px}.control-label{display:block;font-weight:650;margin:12px 0 5px}.control-input,textarea,select{font:inherit;background:#222226;color:#f3f3f4;border:1px solid #48484d;border-radius:7px;padding:12px;width:100%;min-width:0}.control-button{font:inherit;font-weight:650;padding:12px 20px;background:#f1f1f2;color:#18181a;border:0;border-radius:7px;cursor:pointer}.control-button.secondary{color:#f3f3f4;background:#343438}.control-button:disabled{opacity:.6}button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #8066f1;outline-offset:3px}.row{display:flex;gap:8px;align-items:end}.row input{flex:1}.repo-actions{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 32px}.repo-actions a{text-decoration:none;display:inline-flex;align-items:center}.panel{background:#1e1e21;border:1px solid #38383d;border-radius:12px;padding:24px;margin-top:24px}.demo{margin-top:28px}.demo-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}.demo-meta h2{margin:0}.theme-controls{display:flex;align-items:center;gap:7px;white-space:nowrap}.theme-controls button{padding:7px 12px}.theme-name{font-size:14px;min-width:78px;text-align:center;color:#c2c2c7}.destination{font-size:14px;margin:12px 0 0;color:#b9b9be;overflow-wrap:anywhere}textarea{height:240px;font:12px/1.5 "SF Mono",SFMono-Regular,ui-monospace,Menlo,Monaco,Consolas,monospace;resize:vertical}.labelrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.labelrow h2{margin:0}.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:23px}footer{border-top:1px solid #38383d;margin-top:42px;padding-top:20px;color:#a7a7ad;font-size:14px}.hint{display:block;margin:10px 0;color:#b9b9be;font-size:14px}details{margin-top:22px}summary{cursor:pointer;font-weight:650}pre{overflow:auto;font:13px/1.6 "SF Mono",SFMono-Regular,ui-monospace,Menlo,Monaco,Consolas,monospace;background:#151517;color:#e5e5e8;padding:12px;border-radius:6px}.control-input::placeholder,textarea::placeholder{color:#95959e}main a.hint{color:#c3b4ff} [hidden]{display:none!important}@media(max-width:480px){main{padding-top:25px}.row{flex-direction:column;align-items:stretch}.row button{width:100%}.panel{padding:16px}}
 </style>
-<style id="theme-style"></style>
+<style>
+.ssk-form{box-sizing:border-box;font:16px/1.5 var(--ssk-font);padding:var(--ssk-padding);background:var(--ssk-bg);color:var(--ssk-text);border-radius:var(--ssk-radius)}
+.ssk-form *{box-sizing:border-box}
+.ssk-form label{display:block;font-weight:650;margin:0 0 8px;color:var(--ssk-text)}
+.ssk-fields{display:flex;gap:8px;align-items:stretch}
+.ssk-form input{flex:1;min-width:0;width:100%;font:inherit;color:var(--ssk-text);background:var(--ssk-input);border:1px solid var(--ssk-border);border-radius:var(--ssk-radius);padding:12px}
+.ssk-form input::placeholder{color:var(--ssk-muted)}
+.ssk-form button{font:inherit;font-weight:700;background:var(--ssk-button);color:var(--ssk-button-text);border:0;border-radius:var(--ssk-radius);padding:12px 20px;cursor:pointer}
+.ssk-form button:disabled,.ssk-form input:disabled{opacity:.55}
+.ssk-form small{display:block;color:var(--ssk-muted);font-size:13px;margin:12px 0 0}
+.ssk-form a{color:inherit;text-decoration:underline}
+.ssk-form [data-signup-status]{color:var(--ssk-text);margin:12px 0 4px}
+.ssk-form [data-signup-status]:empty,.ssk-form [hidden]{display:none!important}
+.ssk-form [data-signup-fallback]{font-size:14px}
+.ssk-form :focus-visible{outline:3px solid var(--ssk-border);outline-offset:2px}
+@media(max-width:480px){.ssk-fields{flex-direction:column}.ssk-fields button{width:100%}}
+</style>
 <script src="signup.js" defer></script>
+<script src="demo.js" defer></script>
 </head>
 <body>
 <main>
 <h1>Substack Signup Kit</h1>
-<p>A lightweight, customizable signup form for your Substack publication. No backend required.</p>
+<p>A lightweight, drop in signup form for your Substack publication. Fully customizable with HTML/CSS. No backend required.</p>
+<nav class="repo-actions" aria-label="GitHub repository">
+<a class="control-button" href="https://github.com/oakstudios/substack-signup-kit">View on GitHub</a>
+<a class="control-button secondary" href="https://github.com/oakstudios/substack-signup-kit/fork">Fork on GitHub</a>
+</nav>
 <div class="publication-control">
 <label class="control-label" for="publication">Publication username or URL</label>
 <input class="control-input" id="publication" placeholder="your-publication or https://yourdomain.com" value="oaskstudios" autocomplete="off" spellcheck="false">
@@ -33,12 +54,10 @@
 </section>
 <section id="output">
 <div class="panel"><div class="labelrow"><h2>Embed code</h2><button class="control-button" id="copy" type="button">Copy code</button></div>
-<label class="control-label" for="format">Script format</label>
-<select id="format"><option value="external">CDN JavaScript (smallest snippet)</option><option value="inline">Self-contained HTML and JavaScript</option></select>
-<small class="hint" id="format-hint"></small><a class="hint" id="download-script" href="signup.js" download>Download signup.js</a>
+<a class="hint" href="https://github.com/oakstudios/substack-signup-kit/blob/main/signup.js">Download signup.js on GitHub</a>
 <textarea id="snippet" aria-label="HTML embed code" readonly spellcheck="false"></textarea><small class="hint" id="copy-status" role="status"></small>
 <details><summary>JavaScript callbacks</summary>
-<p>Customize the loading state, button, messages or analytics. For example, show a checkmark after a non-rejected request:</p>
+<p>Customize the button or message with callbacks:</p>
 <pre>SubstackSignup.mount('#newsletter', {
   onStart(result, ui) {
     ui.button.textContent = 'Sending…';
@@ -54,98 +73,6 @@
 </section>
 <footer>Independent project by oakstudios. Not affiliated with Substack. Signup requests cannot always be verified in the browser.</footer>
 </main>
-<script>
-document.addEventListener('DOMContentLoaded',()=>{
-  const DEFAULT_PUBLICATION = 'https://oaskstudios.substack.com';
-  const themes = [
-    {name:'Minimal',css:'--ssk-bg:#fff;--ssk-text:#191919;--ssk-muted:#5d5d5d;--ssk-border:#c5c5c5;--ssk-input:#fff;--ssk-button:#171717;--ssk-button-text:#fff;--ssk-radius:7px;--ssk-font:system-ui,sans-serif;--ssk-padding:12px;'},
-    {name:'Editorial',css:'--ssk-bg:#fff7e8;--ssk-text:#342a20;--ssk-muted:#645346;--ssk-border:#ba9c7e;--ssk-input:#fffdfa;--ssk-button:#9f3d20;--ssk-button-text:#fff;--ssk-radius:2px;--ssk-font:Georgia,serif;--ssk-padding:21px;'},
-    {name:'Midnight',css:'--ssk-bg:#181825;--ssk-text:#f3f1ff;--ssk-muted:#cdcae1;--ssk-border:#77758b;--ssk-input:#2a293b;--ssk-button:#c9b6ff;--ssk-button-text:#211039;--ssk-radius:12px;--ssk-font:system-ui,sans-serif;--ssk-padding:21px;'}
-  ];
-  const style = '.ssk-form{box-sizing:border-box;font:16px/1.5 var(--ssk-font);padding:var(--ssk-padding);background:var(--ssk-bg);color:var(--ssk-text);border-radius:var(--ssk-radius)}.ssk-form *{box-sizing:border-box}.ssk-form label{display:block;font-weight:650;margin:0 0 8px;color:var(--ssk-text)}.ssk-fields{display:flex;gap:8px;align-items:stretch}.ssk-form input{flex:1;min-width:0;width:100%;font:inherit;color:var(--ssk-text);background:var(--ssk-input);border:1px solid var(--ssk-border);border-radius:var(--ssk-radius);padding:12px}.ssk-form input::placeholder{color:var(--ssk-muted)}.ssk-form button{font:inherit;font-weight:700;background:var(--ssk-button);color:var(--ssk-button-text);border:0;border-radius:var(--ssk-radius);padding:12px 20px;cursor:pointer}.ssk-form button:disabled,.ssk-form input:disabled{opacity:.55}.ssk-form small{display:block;color:var(--ssk-muted);font-size:13px;margin:12px 0 0}.ssk-form a{color:inherit;text-decoration:underline}.ssk-form [data-signup-status]{color:var(--ssk-text);margin:12px 0 4px}.ssk-form [data-signup-status]:empty,.ssk-form [hidden]{display:none!important}.ssk-form [data-signup-fallback]{font-size:14px}.ssk-form :focus-visible{outline:3px solid var(--ssk-border);outline-offset:2px}@media(max-width:480px){.ssk-fields{flex-direction:column}.ssk-fields button{width:100%}}';
-  let theme=2;
-  let activeOrigin='';
-  let hasDestination=false;
-  const sample=document.querySelector('#newsletter');
-  const sampleInput=sample.querySelector('input');
-  const sampleButton=sample.querySelector('button');
-  const status=sample.querySelector('[data-signup-status]');
-  const fallbackLink=sample.querySelector('[data-signup-fallback]');
-  const publicationInput=document.querySelector('#publication');
-  const copyButton=document.querySelector('#copy');
-  const error=document.querySelector('#error');
-  const snippet=document.querySelector('#snippet');
-  const format=document.querySelector('#format');
-  window.SubstackSignup.mount(sample,{
-    onStart:(_,ui)=>{ ui.button.textContent='Sending…';status.hidden=false;publicationInput.disabled=true; },
-    onComplete:(result,ui)=>{ ui.button.textContent=result.state==='rejected'?'Try again':'✓';publicationInput.disabled=false; }
-  });
-  // No actual signup until a real publication is selected.
-  sample.addEventListener('submit',e=>{if(!hasDestination){e.preventDefault();e.stopImmediatePropagation();}},true);
-  sampleInput.addEventListener('input',()=>{if(!sampleButton.disabled){sampleButton.textContent='Subscribe';status.hidden=true;fallbackLink.hidden=true;}});
-  function publicationOrigin(value) {
-    const raw=value.trim();
-    if (!raw) throw new Error('Enter a publication.');
-    if (/^[a-z0-9][a-z0-9-]*$/i.test(raw)) return new URL('https://'+raw.toLowerCase()+'.substack.com').origin;
-    const url=new URL(raw.includes('://')?raw:'https://'+raw);
-    if (url.protocol!=='https:' || url.username || url.password || !url.hostname.includes('.') || url.port) throw new Error('Enter a Substack username or HTTPS publication domain.');
-    return url.origin;
-  }
-  function setPublication(origin) {
-    activeOrigin=origin;
-    const fallback=new URL('/welcome',origin).href;
-    sample.action=fallback;
-    fallbackLink.href=fallback;
-    fallbackLink.hidden=true;status.hidden=true;status.textContent='';
-    sampleInput.disabled=false;sampleButton.disabled=false;sampleButton.textContent='Subscribe';
-    hasDestination=true;
-    document.querySelector('#destination').textContent='Live signup for '+new URL(origin).hostname+'. Only use an email address you control.';
-    error.textContent='';error.hidden=true;copyButton.disabled=false;
-  }
-  function applyTheme() {
-    document.querySelector('#theme-style').textContent='.ssk-form{'+themes[theme].css+'}'+style;
-    document.querySelector('#theme-name').textContent=themes[theme].name;
-  }
-  function renderSnippet() {
-    if(!hasDestination){snippet.value='';copyButton.disabled=true;return;}
-    const fallback=new URL('/welcome',activeOrigin).href;
-    const html='<form id="newsletter" data-substack-signup action="'+fallback+'" method="get">\n  <input type="email" name="email" aria-label="Email address" placeholder="Email address" autocomplete="email" required>\n  <button type="submit">Subscribe</button>\n  <p><small>By subscribing, you agree to Substack’s <a href="https://substack.com/tos">Terms</a> and <a href="https://substack.com/privacy">Privacy Policy</a>.</small></p>\n  <p data-signup-status role="status" aria-live="polite"></p>\n  <a data-signup-fallback href="'+fallback+'" hidden>Didn’t receive it?</a>\n</form>';
-    const close='</'+'script>';
-    document.querySelector('#download-script').hidden=format.value!=='external';
-    if(format.value==='external'){
-      snippet.value=html+'\n<script src="https://cdn.jsdelivr.net/gh/oakstudios/substack-signup-kit@8b0d0c90972afa83b2f10dc8396002022acb92c1/signup.js" defer>'+close;
-      document.querySelector('#format-hint').textContent='Uses the commit-pinned jsDelivr script. Add your own CSS. For offline use, choose self-contained JavaScript or download signup.js.';
-    } else {
-      snippet.value=html+'\n<script>\n('+window.SubstackSignup.mount.toString()+')(document.currentScript.previousElementSibling);\n'+close;
-      document.querySelector('#format-hint').textContent='Paste this HTML and JavaScript into your site. No external script or theme CSS required.';
-    }
-    copyButton.disabled=false;
-  }
-  document.querySelector('#theme-prev').addEventListener('click',()=>{theme=(theme+themes.length-1)%themes.length;applyTheme();});
-  document.querySelector('#theme-next').addEventListener('click',()=>{theme=(theme+1)%themes.length;applyTheme();});
-  function updatePublication() {
-    try {
-      setPublication(publicationOrigin(publicationInput.value));
-      renderSnippet();
-      document.querySelector('#copy-status').textContent='';
-    }catch(e){
-      hasDestination=false;activeOrigin='';
-      sample.removeAttribute('action');sampleInput.disabled=true;sampleButton.disabled=true;
-      status.hidden=true;fallbackLink.hidden=true;
-      document.querySelector('#destination').textContent='Enter a valid publication to activate the demo.';
-      error.textContent='Enter a valid publication username or HTTPS domain.';error.hidden=false;
-      renderSnippet();
-    }
-  }
-  publicationInput.addEventListener('input',updatePublication);
-  format.addEventListener('change',()=>{renderSnippet();document.querySelector('#copy-status').textContent=''});
-  document.querySelector('#copy').addEventListener('click',async()=>{
-    try{await navigator.clipboard.writeText(snippet.value);document.querySelector('#copy-status').textContent='Copied.';}
-    catch{snippet.focus();snippet.select();document.querySelector('#copy-status').textContent='Select and copy the code.';}
-  });
-  if(DEFAULT_PUBLICATION) { publicationInput.value = DEFAULT_PUBLICATION; updatePublication(); }
-  applyTheme();
-});
-</script>
+
 </body>
 </html>
